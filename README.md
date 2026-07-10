@@ -14,12 +14,13 @@
 
 ## 시작하기
 
-Node.js 22와 npm을 권장합니다.
+Node.js 22와 Corepack을 사용합니다. `package.json`에 선언된 pnpm 버전이 자동으로 사용됩니다.
 
 ```bash
-npm ci
+corepack enable
+pnpm install --frozen-lockfile
 Copy-Item .env.example .env.local
-npm run dev
+pnpm dev
 ```
 
 브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
@@ -28,15 +29,15 @@ npm run dev
 
 | 명령어 | 설명 |
 | --- | --- |
-| `npm run dev` | 개발 서버 실행 |
-| `npm run build` | 프로덕션 빌드 |
-| `npm run start` | 프로덕션 서버 실행 |
-| `npm run lint` | Biome 린트 검사 |
-| `npm run format` | Biome 포맷 적용 |
-| `npm run check` | Biome 포맷·린트·import 검사 |
-| `npm run check:write` | Biome 검사 후 안전한 수정 적용 |
-| `npm run typecheck` | TypeScript 타입 검사 |
-| `npm run ci` | CI와 동일한 전체 검증 |
+| `pnpm dev` | 개발 서버 실행 |
+| `pnpm build` | 프로덕션 빌드 |
+| `pnpm start` | 프로덕션 서버 실행 |
+| `pnpm lint` | Biome 린트 검사 |
+| `pnpm format` | Biome 포맷 적용 |
+| `pnpm check` | Biome 포맷·린트·import 검사 |
+| `pnpm check:write` | Biome 검사 후 안전한 수정 적용 |
+| `pnpm typecheck` | TypeScript 타입 검사 |
+| `pnpm validate` | CI와 동일한 전체 검증 |
 
 ## 프로젝트 구조
 
@@ -71,7 +72,7 @@ MDX 게시글 도입 시 `content/posts`를 원본 저장소로 사용합니다.
 
 VS Code에서는 Biome 포맷과 import 정리가 저장 시 실행됩니다. GitHub Actions는 pull request와 `main` 브랜치 push에서 Biome 검사, 타입 검사, 프로덕션 빌드를 수행합니다.
 
-Husky와 lint-staged는 현재 추가하지 않았습니다. 개인 블로그 초기 단계에서는 CI와 `npm run check`로 충분하며, 협업 인원이 늘거나 커밋 전 검사가 반복적으로 누락될 때 도입하는 편이 설정 비용을 줄입니다.
+Husky와 lint-staged는 현재 추가하지 않았습니다. 개인 블로그 초기 단계에서는 CI와 `pnpm check`로 충분하며, 협업 인원이 늘거나 커밋 전 검사가 반복적으로 누락될 때 도입하는 편이 설정 비용을 줄입니다.
 
 ## AI 협업
 
